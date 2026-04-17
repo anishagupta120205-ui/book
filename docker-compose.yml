@@ -1,0 +1,49 @@
+services:
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    depends_on:
+      - server
+    networks:
+      - rec-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - ML_SERVICE_URL=http://ml-service:8000
+      - NODE_ENV=production
+    depends_on:
+      - ml-service
+    networks:
+      - rec-network
+
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ML_HOST=0.0.0.0
+      - ML_PORT=8000
+    volumes:
+      - ml_data:/app/saved_models
+      - ml_dataset:/app/dataset
+    networks:
+      - rec-network
+
+networks:
+  rec-network:
+    driver: bridge
+
+volumes:
+  ml_data:
+  ml_dataset:

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.env
+.DS_Store
+__pycache__/
+*.pyc
+ml-service/saved_models/
+ml-service/dataset/*.csv
+!ml-service/dataset/README.md
+client/node_modules/
+server/node_modules/
